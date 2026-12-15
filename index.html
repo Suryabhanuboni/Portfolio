@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surya Bhanu Boni | Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; line-height: 1.6; padding: 20px 14px; }
+    main { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
+    section { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; }
+    h1 { color: #0f4c81; font-size: 24px; margin-bottom: 4px; }
+    h2 { color: #0f4c81; font-size: 17px; margin-bottom: 10px; }
+    h3 { font-size: 15px; color: #0f172a; margin-bottom: 4px; }
+    p, li { color: #475569; font-size: 14px; }
+    .project { border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
+    .project:last-child { margin-bottom: 0; }
+    .project a { display: inline-block; margin-top: 6px; color: #0f4c81; font-size: 13px; font-weight: bold; }
+    ul { padding-left: 18px; }
+    form { display: grid; gap: 10px; }
+    input, textarea {
+      width: 100%; padding: 9px; border: 1px solid #cbd5e1;
+      border-radius: 6px; font-size: 14px;
+    }
+    button {
+      background: #0f4c81; color: #ffffff; border: none; padding: 9px 14px;
+      border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer;
+    }
+    #status { font-size: 13px; font-weight: bold; color: #16a34a; }
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <h1>Surya Bhanu Boni</h1>
+      <p>2026 B.Sc. Computer Science Graduate (CGPA: 8.32) · Visakhapatnam, Andhra Pradesh · English &amp; Telugu</p>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="project">
+        <h3>1. PharmaTrack Pro</h3>
+        <p>Pharmaceutical batch lifecycle tracking, expiry alerts, live QC status switching, CSV export, and timestamped Audit Trail log (HTML5, CSS, JavaScript).</p>
+        <a id="pharmaLink" target="_blank" rel="noopener noreferrer">Open PharmaTrack Pro</a>
+      </div>
+      <div class="project">
+        <h3>2. Employee Database Dashboard – HR Metrics &amp; Using of five Social Medias</h3>
+        <p>Python, SQLite (Twitter, Instagram, LinkedIn, Facebook, TikTok), Pandas cleaning, Matplotlib charts, 4 live ipywidgets filters, Reset button, and CSV export.</p>
+        <a id="empLink" target="_blank" rel="noopener noreferrer">Open Employee Database Dashboard</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills &amp; Education</h2>
+      <ul>
+        <li>Skills: HTML5, CSS, JavaScript, Python, SQL / SQLite, Pandas, Matplotlib, Git &amp; GitHub, VS Code</li>
+        <li>B.Sc. Computer Science — Aditya Women's Degree College (2026, CGPA: 8.32) | Inter: 67% | SSC: 98%</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" rows="3" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+        <p id="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const user = "Suryabhanuboni";
+    document.getElementById("pharmaLink").href = ["https:/", user.toLowerCase() + ".github.io", "PharmaTrack-Pro", ""].join("/");
+    document.getElementById("empLink").href = ["https:/", "github.com", user, "Employee-Database-Dashboard"].join("/");
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      document.getElementById("status").textContent = "Thank you, " + name + "! Your message has been submitted.";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
